@@ -11,9 +11,7 @@ from scipy.spatial import cKDTree
 OUTPUT_DIR = "./data/datastacks"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-# ---------------------------------------------------------------------------
-# NEW: the single shared grid (Monterey Bay). Defined once, used by all jobs.
-# ---------------------------------------------------------------------------
+##SHARED GRID##
 LAT_EDGES = np.linspace(36.4, 37.2, 41)       # 40 cells of 0.02 deg
 LON_EDGES = np.linspace(-122.7, -121.7, 51)   # 50 cells of 0.02 deg
 LAT_CENTERS = 0.5 * (LAT_EDGES[:-1] + LAT_EDGES[1:])
@@ -34,7 +32,6 @@ JOBS = [
         "nav_group": "navigation_data",
         "lat_name": "latitude",
         "lon_name": "longitude",
-        # NEW keys
         "log": True,                      # interpolate/average log10(chlor_a)
         "flag_var": "l2_flags",
         "bad_flags": ["ATMFAIL", "LAND", "HIGLINT", "HILT", "HISATZEN",
@@ -63,29 +60,10 @@ JOBS = [
         "margin_deg": 0.2,
         "max_gap_deg": 0.02,
     },
-    {
-        "input_dir": "./data/wind",
-        "output_file": os.path.join(OUTPUT_DIR, "stacked_wind.nc"),
-        "primary_variable": "wind_speed",
-        "units": "m s^-1",
-        "time_format": "ascat",
-        "layout": "flat",
-        "lat_name": "lat",
-        "lon_name": "lon",
-        "log": False,
-        "flag_var": None,                  # set to "wvc_quality_flag" once you know its bits
-        "bad_flags": [],
-        "qual_var": None,
-        "qual_max": None,
-        "margin_deg": 0.3,
-        "max_gap_deg": 0.15,               # ~12.5 km product; ~0.3 for the 25 km product
-    },
 ]
 
 
-# ---------------------------------------------------------------------------
-# UNCHANGED from your script
-# ---------------------------------------------------------------------------
+
 def parse_time_pace(filename):
     time_str = filename.split(".")[1]
     return datetime.strptime(time_str, "%Y%m%dT%H%M%S").replace(tzinfo=timezone.utc)
@@ -118,9 +96,6 @@ def get_nav(src, job):
         return src.variables[job["lat_name"]], src.variables[job["lon_name"]]
 
 
-# ---------------------------------------------------------------------------
-# NEW: quality masks (replace discover_variables)
-# ---------------------------------------------------------------------------
 def bad_flag_mask(pool, job):
     """True where a bit-flag variable (e.g. l2_flags) marks a pixel unusable."""
     var = pool[job["flag_var"]]
@@ -145,10 +120,7 @@ def bad_flag_mask(pool, job):
     return (flags & bad_bits) != 0
 
 
-# ---------------------------------------------------------------------------
-# NEW: read one granule as flat arrays of valid pixels near the box
-# (replaces the reading half of write_granule_group)
-# ---------------------------------------------------------------------------
+
 def read_swath(src, job):
     pool = get_pool(src, job)
     lat_var, lon_var = get_nav(src, job)
@@ -186,9 +158,7 @@ def read_swath(src, job):
     return lon[keep], lat[keep], values[keep]
 
 
-# ---------------------------------------------------------------------------
-# NEW: the SciPy interpolation itself
-# ---------------------------------------------------------------------------
+
 def regrid_interp(lon, lat, vals, job):
     empty = np.full(LAT_GRID.shape, np.nan)
     if vals.size < 3:

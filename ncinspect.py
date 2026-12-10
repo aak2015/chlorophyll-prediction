@@ -1,6 +1,6 @@
 import netCDF4 as nc
 
-ds = nc.Dataset("data/wind/ascat_20250501_052700_metopc_33631_eps_o_coa_3301_ovw.l2.nc")
+ds = nc.Dataset("data/wind2/CCMP_Wind_Analysis_20250501_V03.1_L4.nc")
 
 print("Top-level groups:", list(ds.groups.keys()))
 print("Top-level variables:", list(ds.variables.keys()))
