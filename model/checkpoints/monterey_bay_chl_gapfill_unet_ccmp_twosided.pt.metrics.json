@@ -1,0 +1,127 @@
+{
+  "val": {
+    "model": {
+      "rmse_log10": 0.2733457684516907,
+      "bias_log10": -0.028985166922211647,
+      "r2_anom": 0.5772327184677124,
+      "n": 20387,
+      "z_std": 0.9789255857467651,
+      "cover_68": 0.722519252464806
+    },
+    "clim": {
+      "rmse_log10": 0.4286433160305023,
+      "bias_log10": 0.08366481214761734,
+      "r2_anom": -0.03960621356964111,
+      "n": 20387
+    },
+    "persist": {
+      "rmse_log10": 0.3385053873062134,
+      "bias_log10": 0.00883965939283371,
+      "r2_anom": 0.3531991243362427,
+      "n": 20157
+    },
+    "interp": {
+      "rmse_log10": 0.28333643078804016,
+      "bias_log10": 0.023395363241434097,
+      "r2_anom": 0.5453773140907288,
+      "n": 20314
+    }
+  },
+  "test": {
+    "model": {
+      "rmse_log10": 0.39792290329933167,
+      "bias_log10": 0.03961499407887459,
+      "r2_anom": 0.2553294897079468,
+      "n": 17089,
+      "z_std": 1.1282962560653687,
+      "cover_68": 0.6186435718883492
+    },
+    "clim": {
+      "rmse_log10": 0.4648423194885254,
+      "bias_log10": -0.05868474021553993,
+      "r2_anom": -0.016196250915527344,
+      "n": 17089
+    },
+    "persist": {
+      "rmse_log10": 0.5472705364227295,
+      "bias_log10": -0.012618225999176502,
+      "r2_anom": -0.38010382652282715,
+      "n": 14921
+    },
+    "interp": {
+      "rmse_log10": 0.47010523080825806,
+      "bias_log10": 0.05053416267037392,
+      "r2_anom": -0.03569769859313965,
+      "n": 16862
+    }
+  },
+  "config": {
+    "data": {
+      "files": [
+        "data/datastacks/stacked_chlorophyll.nc",
+        "data/datastacks/stacked_sst.nc",
+        "data/datastacks/stacked_wind_ccmp.nc"
+      ],
+      "chl": "chlor_a",
+      "sst": "sst",
+      "u": "wind_u",
+      "v": "wind_v",
+      "wspd": null,
+      "bbox": null
+    },
+    "split": {
+      "val_years": [],
+      "test_years": [],
+      "val_dates": [
+        [
+          "2026-03-01",
+          "2026-04-30"
+        ]
+      ],
+      "test_dates": [
+        [
+          "2026-05-01",
+          "2026-07-31"
+        ]
+      ]
+    },
+    "inputs": {
+      "chl_days": [
+        -2,
+        2
+      ],
+      "sst_days": [
+        -5,
+        0
+      ],
+      "wind_days": [
+        -5,
+        0
+      ],
+      "clim": "auto"
+    },
+    "model": {
+      "name": "unet",
+      "params": {
+        "base": 32,
+        "depth": 3,
+        "dropout": 0.1
+      }
+    },
+    "training": {
+      "epochs": 60,
+      "batch": 8,
+      "lr": 0.002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "vis_weight": 0.1,
+      "patch": null,
+      "workers": 0,
+      "seed": 0
+    },
+    "output": {
+      "checkpoint": "model/checkpoints/monterey_bay_chl_gapfill_unet_ccmp_twosided.pt",
+      "filled": "data/output/monterey_bay_chl_gapfilled_ccmp_twosided.nc"
+    }
+  }
+}

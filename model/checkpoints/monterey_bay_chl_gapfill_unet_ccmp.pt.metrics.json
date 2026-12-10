@@ -1,0 +1,106 @@
+{
+  "val": {
+    "model": {
+      "rmse_log10": 0.32257992029190063,
+      "bias_log10": -0.008061712607741356,
+      "r2_anom": 0.41122227907180786,
+      "n": 20387,
+      "z_std": 1.5249333381652832,
+      "cover_68": 0.47981556874478837
+    },
+    "clim": {
+      "rmse_log10": 0.4286433160305023,
+      "bias_log10": 0.08366481214761734,
+      "r2_anom": -0.03960621356964111,
+      "n": 20387
+    },
+    "persist": {
+      "rmse_log10": 0.3385053873062134,
+      "bias_log10": 0.00883965939283371,
+      "r2_anom": 0.3531991243362427,
+      "n": 20157
+    }
+  },
+  "test": {
+    "model": {
+      "rmse_log10": 0.4505070745944977,
+      "bias_log10": 0.12791530787944794,
+      "r2_anom": 0.03597283363342285,
+      "n": 17582,
+      "z_std": 1.3836992979049683,
+      "cover_68": 0.4604709361847344
+    },
+    "clim": {
+      "rmse_log10": 0.4625062346458435,
+      "bias_log10": -0.05815515294671059,
+      "r2_anom": -0.01606440544128418,
+      "n": 17582
+    },
+    "persist": {
+      "rmse_log10": 0.544260561466217,
+      "bias_log10": -0.017237180843949318,
+      "r2_anom": -0.38006091117858887,
+      "n": 15400
+    }
+  },
+  "config": {
+    "data": {
+      "files": [
+        "data/datastacks/stacked_chlorophyll.nc",
+        "data/datastacks/stacked_sst.nc",
+        "data/datastacks/stacked_wind_ccmp.nc"
+      ],
+      "chl": "chlor_a",
+      "sst": "sst",
+      "u": "wind_u",
+      "v": "wind_v",
+      "wspd": null,
+      "bbox": null
+    },
+    "split": {
+      "val_years": [],
+      "test_years": [],
+      "val_dates": [
+        [
+          "2026-03-01",
+          "2026-04-30"
+        ]
+      ],
+      "test_dates": [
+        [
+          "2026-05-01",
+          "2026-07-31"
+        ]
+      ]
+    },
+    "inputs": {
+      "window": 7,
+      "forcing_window": 10,
+      "future": 0,
+      "clim": "auto"
+    },
+    "model": {
+      "name": "unet",
+      "params": {
+        "base": 32,
+        "depth": 3,
+        "dropout": 0.1
+      }
+    },
+    "training": {
+      "epochs": 60,
+      "batch": 8,
+      "lr": 0.002,
+      "weight_decay": 0.0001,
+      "patience": 10,
+      "vis_weight": 0.1,
+      "patch": null,
+      "workers": 0,
+      "seed": 0
+    },
+    "output": {
+      "checkpoint": "model/checkpoints/monterey_bay_chl_gapfill_unet_ccmp.pt",
+      "filled": "data/output/monterey_bay_chl_gapfilled_ccmp.nc"
+    }
+  }
+}

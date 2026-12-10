@@ -1,0 +1,55 @@
+{
+  "data": {
+    "files": [
+      "data/datastacks/stacked_chlorophyll.nc",
+      "data/datastacks/stacked_sst.nc",
+      "data/datastacks/stacked_wind_ccmp.nc"
+    ],
+    "chl": "chlor_a",
+    "sst": "sst",
+    "u": "wind_u",
+    "v": "wind_v",
+    "wspd": null
+  },
+  "split": {
+    "val_dates": [
+      [
+        "2026-03-01",
+        "2026-04-30"
+      ]
+    ],
+    "test_dates": [
+      [
+        "2026-05-01",
+        "2026-07-31"
+      ]
+    ]
+  },
+  "inputs": {
+    "chl_days": [
+      -2,
+      2
+    ],
+    "sst_days": [
+      -5,
+      0
+    ],
+    "wind_days": [
+      -5,
+      0
+    ],
+    "clim": "auto"
+  },
+  "model": {
+    "name": "unet",
+    "params": {
+      "base": 32,
+      "depth": 3,
+      "dropout": 0.1
+    }
+  },
+  "output": {
+    "checkpoint": "model/checkpoints/monterey_bay_chl_gapfill_unet_ccmp_twosided.pt",
+    "filled": "data/output/monterey_bay_chl_gapfilled_ccmp_twosided.nc"
+  }
+}
