@@ -28,10 +28,7 @@ Below is a summary of important files present in this project for quick referenc
 | [`chlgap/evaluate.py`](#chlgapevaluatepy) | yes | Held-out scoring vs. baselines |
 | [`chlgap/predict.py`](#chlgappredictpy) | yes | Gap filling, NetCDF output |
 | [`chlgap/utils.py`](#chlgaputilspy) | yes | Device selection |
-| [`tools/stack_ccmp_wind.py`](#toolsstack_ccmp_windpy) | before training | Builds the wind stack |
-| [`tools/plot_chl_distribution.py`](#toolsplot_chl_distributionpy) | optional | Distribution plot |
-| [`tools/visualization.py`](#toolsvisualizationpy) | optional | Daily before/after images |
-| [Optional model and config files](#optional-files) | no | Alternative models and old configs |
+
 
 ## `run.py`
 
